@@ -198,3 +198,5 @@ dialog form{padding:0;border-radius:0;gap:18px}
 @media(min-width:861px){.offer{left:auto;right:24px;bottom:24px;width:460px}.offer div{padding:28px 26px 26px}.offer h2{font-size:32px}.offer p{font-size:20px}}
 .offer{background:var(--wine);color:#fff}.offer img{object-position:47% 20%}
 @media(max-width:520px){.nav .small{display:none!important}.menu{margin-left:auto}}
+.offer img{object-position:50% 20%}
+.join-act .lead{margin-top:0}
