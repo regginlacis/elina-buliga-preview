@@ -235,3 +235,4 @@ form .fine{margin:0}.test{background:var(--sky);border-radius:10px;padding:12px 
  .tile div{padding:38px 36px 44px}.tile h3{font-size:clamp(34px,3vw,46px)}.tile p{font-size:21px;margin-top:16px}
 }
 .bar .btn{box-shadow:0 0 0 2px #fff,0 8px 24px #2a222640}
+.story>img{object-position:50% 12%}@media(max-width:860px){.story>img{aspect-ratio:1/.95;object-fit:cover}}@media(min-width:861px){.story{max-height:760px}.story>img{height:760px;min-height:100%}}
