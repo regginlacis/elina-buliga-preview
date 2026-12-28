@@ -120,3 +120,46 @@ footer a{padding:10px 0}
 @media(prefers-reduced-motion:reduce){.hero-text,.hero-pic{animation:none}}
 @media(min-width:1100px) and (prefers-reduced-motion:no-preference){#nav nav{animation:nav-in .4s 1.7s both}@keyframes nav-in{from{opacity:0}}}
 @media(min-width:861px){.join-text{position:sticky;top:calc(var(--nav) + 40px)}.block.join{overflow:visible}}
+
+/* Bildes no Elīnas reklāmām: dažādi augstumi, telefonā slīd uz sāniem */
+.photos{display:flex;gap:var(--gap);margin:var(--gap);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}
+.photos::-webkit-scrollbar{display:none}
+.photos figure{flex:0 0 68%;scroll-snap-align:start}
+.photos img{width:100%;height:190px;object-fit:cover;border-radius:16px}
+.photos figcaption{padding:8px 4px 0;font-size:18px}
+.photos .p-sakums img{object-position:30% 30%}.photos .p-jura img{object-position:50% 20%}
+@media(min-width:861px){
+ .photos{padding:0 var(--pad);margin-top:clamp(40px,5vw,72px);gap:clamp(16px,2vw,32px);align-items:flex-end;overflow:visible}
+ .photos figure{flex:1 1 0}.photos .p-sakums{flex-grow:1.15}.photos .p-komanda{flex-grow:1.35}
+ .photos img{height:auto;border-radius:20px}
+ .photos .p-sakums img{aspect-ratio:1/1.05}.photos .p-jura img{aspect-ratio:1/1.2}.photos .p-skatuve img{aspect-ratio:1/.95}.photos .p-komanda img{aspect-ratio:1/.76}
+}
+/* Dāvana kā liela rinda */
+.gift{margin:0;font-size:clamp(28px,3.5vw,54px);line-height:1.12;letter-spacing:-.012em;max-width:none;text-wrap:balance}
+@media(min-width:861px){.gift{grid-column:1/-1}}
+/* Ienākumi: tabula un piezīme blakus */
+@media(min-width:1000px){.two{display:grid;grid-template-columns:1.7fr 1fr;gap:clamp(40px,6vw,96px);margin-top:44px}.two table,.two .honest{margin-top:0}tbody tr:last-child{border-bottom:0}}
+/* Jautājumi */
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+@media(max-width:860px){
+ .open,.money,.join{padding-top:48px;padding-bottom:48px}
+ .faq{padding-bottom:40px}.qa{gap:0;margin-top:18px}
+ details{border-top:1px solid #d5cfd1}details:last-child{border-bottom:1px solid #d5cfd1}
+ summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:10px 0;cursor:pointer}
+ summary h3{font-size:20px}
+ summary:after{content:"+";font-size:28px;line-height:1;color:var(--wine)}details[open] summary:after{content:"–"}
+ .qa p{margin:0 0 18px}
+ .steps{gap:28px}.steps li+li{margin-top:20px}
+ .honest{margin-top:28px}
+ /* Pirmais ekrāns: vispirms seja, tad teksts */
+ .hero{padding-top:var(--ph);--ph:clamp(210px,38svh,340px)}
+ .hero-pic{position:absolute;inset:0 0 auto;height:var(--ph);aspect-ratio:auto;object-position:50% 9%;animation:ph-in .9s .9s cubic-bezier(.65,0,.2,1) both}
+ .hero-text{position:relative;z-index:1;background:var(--green);padding:24px var(--pad) 22px;animation:up-in .9s .9s cubic-bezier(.65,0,.2,1) both}
+ h1{font-size:clamp(32px,9.6vw,60px);line-height:1.03}
+ .hero .lead{margin-top:14px;font-size:18.5px;line-height:1.4}.hero .acts{margin-top:18px;gap:4px 22px}
+ @keyframes ph-in{from{height:100%}}
+ @keyframes up-in{from{transform:translateY(100%)}}
+}
+@media(max-width:860px) and (prefers-reduced-motion:reduce){.hero-pic,.hero-text{animation:none}}
+#status .btn{display:flex}
+@media(max-width:860px){.hero-pic{width:124%;max-width:none;right:auto;object-position:50% 12%}}
