@@ -15,11 +15,33 @@ if("IntersectionObserver" in window){
   bo.observe($("#sakums"));bo.observe($("#pieteikties"));
 }
 
-/* Jautājumi: datorā atvērti visi, telefonā pēc pieskāriena */
-var wide=matchMedia("(min-width:861px)"),qa=[].slice.call(document.querySelectorAll(".qa details"));
-function faq(){qa.forEach(function(d){d.open=wide.matches;$("summary",d).tabIndex=wide.matches?-1:0})}
-faq();wide.addEventListener("change",faq);
-qa.forEach(function(d){$("summary",d).addEventListener("click",function(e){if(wide.matches)e.preventDefault()})});
+/* Izvēlne telefonā */
+var menu=$(".menu",nav);
+function shut(){nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}
+menu.addEventListener("click",function(){menu.setAttribute("aria-expanded",String(nav.classList.toggle("open")))});
+$("nav",nav).addEventListener("click",shut);
+document.addEventListener("click",function(e){if(!nav.contains(e.target))shut()});
+
+/* Pieteikuma logs: atveras tikai no pogām */
+var logs=$("#logs");
+[].forEach.call(document.querySelectorAll('a[href="#pieteikties"]'),function(a){a.addEventListener("click",function(e){if(!logs.showModal)return logs.setAttribute("open","");e.preventDefault();shut();if(!logs.open)logs.showModal()})});
+$(".x",logs).addEventListener("click",function(){logs.close?logs.close():logs.removeAttribute("open")});
+logs.addEventListener("click",function(e){if(e.target===logs)logs.close()});
+
+/* Piedāvājums: vienu reizi apmeklējumā, pēc 15 s vai kad lapa patīta uz leju */
+var offer=$("#offer"),seen=false,t0=Date.now();
+try{seen=!!sessionStorage.getItem("offer")}catch(e){}
+function hideOffer(){offer.classList.remove("on");setTimeout(function(){offer.hidden=true},350)}
+function showOffer(){
+  if(seen||logs.open||document.hidden)return;
+  seen=true;try{sessionStorage.setItem("offer","1")}catch(e){}
+  offer.hidden=false;offer.offsetWidth;offer.classList.add("on");
+}
+setTimeout(showOffer,15000);
+addEventListener("scroll",function(){if(!seen&&scrollY>innerHeight*1.2&&Date.now()-t0>4000)showOffer()},{passive:true});
+$(".x",offer).addEventListener("click",hideOffer);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!offer.hidden)hideOffer()});
+[].forEach.call(document.querySelectorAll('a[href="#pieteikties"]'),function(a){a.addEventListener("click",function(){seen=true;hideOffer()})});
 
 /* Forma. Netlify to saņem pats (data-netlify). GitHub priekšskatījumā nav, kas saņem, tāpēc uzreiz piedāvā WhatsApp */
 var canSend=/^https?:$/.test(location.protocol)&&!/\.github\.io$/.test(location.hostname);

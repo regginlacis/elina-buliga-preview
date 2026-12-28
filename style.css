@@ -56,13 +56,6 @@ h3{font-size:23px;line-height:1.25}
 .story .fine{margin-top:16px;color:#47404c}
 @media(min-width:861px){.story{grid-template-columns:1fr 1fr}.story img{height:100%;object-fit:cover;object-position:60% 40%}.story-body{padding:var(--pad);align-self:center}}
 
-.steps{display:grid;gap:36px}
-.steps ol{padding-left:1.3em}
-.steps li{padding-left:.35em}.steps li+li{margin-top:28px}
-.steps li::marker{font-weight:600;font-size:23px;color:var(--wine)}
-.steps li p{margin-top:4px;max-width:34em}
-.gift{margin-top:36px;font-size:clamp(23px,2vw,30px);line-height:1.3;font-weight:600;color:var(--wine);max-width:22em}
-@media(min-width:861px){.steps{grid-template-columns:1fr 1.25fr;gap:clamp(48px,7vw,120px)}}
 
 table{width:100%;border-collapse:collapse;margin-top:40px;text-align:left}
 thead th{font-weight:400;font-size:17px;padding-bottom:10px}
@@ -121,22 +114,6 @@ footer a{padding:10px 0}
 @media(min-width:1100px) and (prefers-reduced-motion:no-preference){#nav nav{animation:nav-in .4s 1.7s both}@keyframes nav-in{from{opacity:0}}}
 @media(min-width:861px){.join-text{position:sticky;top:calc(var(--nav) + 40px)}.block.join{overflow:visible}}
 
-/* Bildes no Elīnas reklāmām: dažādi augstumi, telefonā slīd uz sāniem */
-.photos{display:flex;gap:var(--gap);margin:var(--gap);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}
-.photos::-webkit-scrollbar{display:none}
-.photos figure{flex:0 0 68%;scroll-snap-align:start}
-.photos img{width:100%;height:190px;object-fit:cover;border-radius:16px}
-.photos figcaption{padding:8px 4px 0;font-size:18px}
-.photos .p-sakums img{object-position:30% 30%}.photos .p-jura img{object-position:50% 20%}
-@media(min-width:861px){
- .photos{padding:0 var(--pad);margin-top:clamp(40px,5vw,72px);gap:clamp(16px,2vw,32px);align-items:flex-end;overflow:visible}
- .photos figure{flex:1 1 0}.photos .p-sakums{flex-grow:1.15}.photos .p-komanda{flex-grow:1.35}
- .photos img{height:auto;border-radius:20px}
- .photos .p-sakums img{aspect-ratio:1/1.05}.photos .p-jura img{aspect-ratio:1/1.2}.photos .p-skatuve img{aspect-ratio:1/.95}.photos .p-komanda img{aspect-ratio:1/.76}
-}
-/* Dāvana kā liela rinda */
-.gift{margin:0;font-size:clamp(28px,3.5vw,54px);line-height:1.12;letter-spacing:-.012em;max-width:none;text-wrap:balance}
-@media(min-width:861px){.gift{grid-column:1/-1}}
 /* Ienākumi: tabula un piezīme blakus */
 @media(min-width:1000px){.two{display:grid;grid-template-columns:1.7fr 1fr;gap:clamp(40px,6vw,96px);margin-top:44px}.two table,.two .honest{margin-top:0}tbody tr:last-child{border-bottom:0}}
 /* Jautājumi */
@@ -171,3 +148,53 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
  h1{font-size:30px}.hero .lead{font-size:16px;margin-top:8px}.hero .acts{margin-top:12px}
 }
 @media(max-width:340px){.nav .small{display:none}}
+
+/* Versija 8: sadaļas kā mājaslapā, nevis raksts */
+.tiles{display:grid;gap:var(--gap);margin-top:32px}
+.tile{border-radius:20px;overflow:hidden;display:grid;grid-template-columns:42% 1fr;align-items:center}
+.tile img{width:100%;height:100%;min-height:150px;object-fit:cover}.tile div{padding:18px}.tile p{margin-top:6px;font-size:18px;line-height:1.35}
+.steps{padding:48px var(--pad)}.steps ol{list-style:none;padding:0;margin:28px 0 32px;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid #b98792;padding:16px 0 20px;display:grid;grid-template-columns:44px 1fr}
+.steps li:before{content:counter(s);font-size:32px;line-height:1;font-weight:600;grid-row:span 2}.steps li p{margin-top:4px}
+.btn.light{background:#fff;color:var(--wine)}.btn.light:hover{background:var(--green)}
+dl{margin:26px 0 0}dl div{border-top:1px solid #8ea6bb;padding:12px 0;display:grid;grid-template-columns:100px 1fr}dt{color:#47404c}dd{margin:0;font-weight:600}
+.story .lead{margin-top:18px}
+.qa{gap:0;margin-top:18px;grid-template-columns:1fr!important}
+details{border-top:1px solid #d5cfd1}details:last-child{border-bottom:1px solid #d5cfd1}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:10px 0;cursor:pointer}
+summary:after{content:"+";font-size:28px;line-height:1;color:var(--wine)}details[open] summary:after{content:"–"}.qa p{margin:0 0 20px}
+.join .btn{margin-top:24px}.join img{width:100%;height:240px;object-fit:cover;object-position:50% 20%;border-radius:20px}
+.menu{display:none;min-height:46px;padding:6px 16px;border:0;border-radius:12px;background:#fff;color:var(--ink);font:600 18px/1.2 Brygada,Georgia,serif;cursor:pointer}
+@media(max-width:1099px){
+ .menu{display:block}.nav.stuck .menu{border:1.5px solid var(--wine)}
+ .nav:not(.stuck) .small,.has-bar .nav .small{display:none}.nav:not(.stuck) .menu,.has-bar .nav .menu{margin-left:auto}
+ .nav.open nav{display:grid;gap:0;position:absolute;top:calc(100% + 6px);right:var(--gap);width:min(300px,calc(100vw - var(--gap)*2));background:#fff;border-radius:16px;padding:10px 22px;box-shadow:0 12px 40px #2a222640}
+ .nav nav a{padding:13px 0;font-size:20px}
+}
+@media(max-width:340px){.menu{margin-left:auto}}
+dialog{border:0;padding:24px 20px;margin:auto;width:min(560px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);overflow:auto;border-radius:22px;color:var(--ink);background:#fff}
+dialog::backdrop{background:#2a2226a6}dialog[open]{animation:logs-in .3s cubic-bezier(.2,.7,.2,1)}@keyframes logs-in{from{transform:translateY(40px)}}
+html:has(dialog[open]){overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.top h2{font-size:32px}
+.x{width:46px;height:46px;border:0;border-radius:12px;background:var(--green);color:var(--ink);font:400 30px/1 Georgia,serif;cursor:pointer}
+dialog form{padding:0;border-radius:0;gap:18px}
+@media(min-width:861px){
+ .tiles{grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+ .tile{display:flex;flex-direction:column;align-items:stretch}.tile.flip{flex-direction:column-reverse}
+ .tile img{height:auto;aspect-ratio:1/.82;flex:1}.tile div{padding:26px 28px 30px}.tile p{font-size:20px}
+ .steps{padding:clamp(56px,6vw,96px) var(--pad)}.steps ol{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,64px);margin:44px 0}
+ .steps li{display:block;padding:20px 0 0}.steps li:before{display:block;font-size:56px;margin-bottom:22px}
+ .split{display:grid;grid-template-columns:1fr 1.7fr;gap:clamp(40px,6vw,96px);align-items:start}.split .qa{margin-top:0}
+ .join{align-items:center}.join-text{position:static}.join img{height:auto;aspect-ratio:1.26;max-width:520px;justify-self:end}
+ dialog{padding:32px 34px}
+}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+/* Piedāvājums, kas uzlec pats: telefonā no apakšas, datorā stūrī */
+.offer{position:fixed;z-index:40;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:34% 1fr;background:var(--green);border-radius:22px;overflow:hidden;box-shadow:0 16px 50px #2a222659;transform:translateY(120%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.offer[hidden]{display:none}.offer.on{transform:none}
+.offer img{width:100%;height:100%;min-height:0;position:absolute;inset:0 auto 0 0;width:34%;object-fit:cover;object-position:50% 10%}
+.offer div{grid-column:2;padding:18px 16px 18px 18px}.offer h2{font-size:25px;padding-right:44px}.offer p{margin:8px 0 14px;font-size:18px;line-height:1.35}
+.offer .btn{width:100%;min-height:50px;padding:8px 10px;font-size:18px}.offer .x{position:absolute;top:8px;right:8px;background:#fff}
+@media(min-width:861px){.offer{left:auto;right:24px;bottom:24px;width:460px}.offer div{padding:28px 26px 26px}.offer h2{font-size:32px}.offer p{font-size:20px}}
+.offer{background:var(--wine);color:#fff}.offer img{object-position:47% 20%}
+@media(max-width:520px){.nav .small{display:none!important}.menu{margin-left:auto}}
