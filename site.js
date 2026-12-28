@@ -25,26 +25,25 @@ document.addEventListener("click",function(e){if(!nav.contains(e.target))shut()}
 /* Piedāvājums: vienu reizi apmeklējumā, pēc 15 s vai kad lapa patīta uz leju */
 var f=$("#form"),inForm=false;
 new IntersectionObserver(function(e){inForm=e[0].isIntersecting;if(inForm&&!offer.hidden)hideOffer()}).observe(f);
-var offer=$("#offer"),seen=false,t0=Date.now();
-try{seen=!!sessionStorage.getItem("offer")}catch(e){}
+var offer=$("#offer"),shown=false,t0=Date.now();
+try{shown=!!sessionStorage.getItem("offer")}catch(e){}
 function hideOffer(){offer.classList.remove("on");setTimeout(function(){offer.hidden=true},350)}
 function showOffer(){
-  if(seen||document.hidden||f.contains(document.activeElement)||f.getBoundingClientRect().top<innerHeight)return;
-  seen=true;try{sessionStorage.setItem("offer","1")}catch(e){}
+  if(shown||document.hidden||f.contains(document.activeElement)||f.getBoundingClientRect().top<innerHeight)return;
+  shown=true;try{sessionStorage.setItem("offer","1")}catch(e){}
   offer.hidden=false;offer.offsetWidth;offer.classList.add("on");
 }
 setTimeout(showOffer,15000);
-addEventListener("scroll",function(){if(!seen&&scrollY>innerHeight*1.2&&Date.now()-t0>4000)showOffer()},{passive:true});
+addEventListener("scroll",function(){if(!shown&&scrollY>innerHeight*1.2&&Date.now()-t0>4000)showOffer()},{passive:true});
 $(".x",offer).addEventListener("click",hideOffer);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!offer.hidden)hideOffer()});
-[].forEach.call(document.querySelectorAll('a[href="#pieteikties"]'),function(a){a.addEventListener("click",function(){seen=true;hideOffer()})});
+[].forEach.call(document.querySelectorAll('a[href="#pieteikties"]'),function(a){a.addEventListener("click",function(){shown=true;hideOffer()})});
 
 /* Forma. Ieraksti SUTIT_UZ adresi, un pieteikumi sāk pienākt:
    "/" ja lapa ir Netlify (e-pastu norāda Netlify paneļa Forms sadaļā), vai cita formu servisa adrese.
-   Kamēr tukšs, nekas netiek sūtīts un apmeklētājam tas ir pateikts. */
+   KLIENTA E-PASTS / ADRESE JĀIELIEK ŠEIT PIRMS PALAIŠANAS. Kamēr tukšs, forma atver paldies lapu, bet nekas netiek nosūtīts. */
 var SUTIT_UZ="";
 var out=$("#status");
-$("#test").hidden=!!SUTIT_UZ;
 function err(id,el,msg){$("#"+id).textContent=msg;el.setAttribute("aria-invalid",msg?"true":"false");return !msg}
 f.addEventListener("submit",function(ev){
   ev.preventDefault();
@@ -52,7 +51,7 @@ f.addEventListener("submit",function(ev){
   var a=err("e-name",n,n.value.trim()?"":"Ieraksti vārdu."),
       b=err("e-tel",t,d.length>=8&&d.length<=15&&/^[+\d\s().-]+$/.test(t.value.trim())?"":"Ieraksti tālruņa numuru, piemēram, 2X XXX XXX.");
   if(!(a&&b)){(!a?n:t).focus();return}
-  if(!SUTIT_UZ){location.href="paldies.html?tests";return}
+  if(!SUTIT_UZ){location.href="paldies.html";return}
   var btn=$("button[type=submit]",f);btn.disabled=true;out.className="";out.textContent="Sūta…";
   var stop=new AbortController(),tm=setTimeout(function(){stop.abort()},12000);
   fetch(SUTIT_UZ,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded",Accept:"application/json"},body:new URLSearchParams(new FormData(f)).toString(),signal:stop.signal})
