@@ -164,8 +164,8 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 #status .btn{display:flex}
 @media(max-width:860px){.hero-pic{width:124%;max-width:none;right:auto;object-position:50% 12%}}
 /* Telefons guļus: teksts pa kreisi, foto pa labi, lai poga redzama uzreiz */
-@media(max-width:860px) and (orientation:landscape) and (max-height:500px){
- .hero{padding-top:0;min-height:calc(100vh - var(--gap)*2)}
+@media(max-width:960px) and (orientation:landscape) and (max-height:500px){
+ .hero{padding-top:0;height:auto;grid-template-columns:1fr;min-height:calc(100vh - var(--gap)*2)}
  .hero-pic{inset:0 0 0 auto;width:40%;height:100%;object-position:50% 10%;animation:none}
  .hero-text{width:60%;padding:calc(var(--nav) + 4px) 24px 18px var(--pad);align-self:end;animation:none}
  h1{font-size:30px}.hero .lead{font-size:16px;margin-top:8px}.hero .acts{margin-top:12px}
