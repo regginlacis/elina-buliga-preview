@@ -253,3 +253,10 @@ form .fine{margin:0}.test{background:var(--sky);border-radius:10px;padding:12px 
  .tile:nth-of-type(2){top:0}.tile:nth-of-type(3){top:80px}.tile:nth-of-type(4){top:20px}.tile:nth-of-type(5){top:64px}
  .work>.btn{margin-top:44px}.story>img{height:100%;min-height:600px}
 }
+
+/* Versija 15: pirmajā ekrānā Elīna ar vīru, produkts un skatuve; portrets sadaļā Par mani */
+.f3{left:0;right:auto;top:0;width:88%;height:auto;aspect-ratio:900/665}.f3 img{object-position:50% 30%}
+.f1{left:0;top:65%;width:38%}.f2{left:46%;top:65%;width:42%;aspect-ratio:42/38}.f3{animation-delay:.9s}.f1{animation-delay:1.4s}.f2{animation-delay:1.8s}
+.start h1{font-size:clamp(36px,9.8vw,60px)}.story>img{object-position:50% 15%}
+@media(min-width:861px){.start h1{font-size:clamp(44px,5vw,84px)}}
+@media(max-width:960px) and (orientation:landscape) and (max-height:500px){.start h1{font-size:30px}}
